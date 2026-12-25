@@ -1,0 +1,109 @@
+---
+const gameTitle = "Become a God Wiki";
+
+const liveAbilities = [
+  { name: "Punch & Uppercut", key: "C", unlock: "Quest 2 (The Summit)", cd: "1.5s pause", rule: "Power vs. Vitality", desc: "Three quick punches (35% share each) followed by an Uppercut (70% share)." },
+  { name: "Twilight Convergence", key: "H", unlock: "100B Power (Open to all now)", cd: "10s", rule: "Power vs. Vitality", desc: "Dusk and dawn merge into a blast up to 240 studs. Reflected if the target has higher Vitality." },
+  { name: "Divine Realm", key: "G", unlock: "1T Energy", cd: "5s (60s upcoming)", rule: "Energy vs. Energy", desc: "Pulls a rival within 200 studs into your domain for up to 30s, draining 3.3% to 20% health/sec." },
+  { name: "Rift Collapse", key: "E", unlock: "1Qa Energy (100Qa upcoming)", cd: "12s", rule: "Energy vs. Energy", desc: "Tears open a rift under a target up to 200 studs away. Evolves across 5 tiers up to Astral Cataclysm (1Oc)." },
+  { name: "Cosmic Eclipse", key: "F", unlock: "100Sx Energy (Open to all now)", cd: "45s", rule: "Energy vs. Energy", desc: "Lifts and strikes everyone within 65 studs three times, then knocks them back." }
+];
+
+const upcomingAbilities = [
+  { name: "Fireball (12 Forms)", key: "Q", unlock: "100 Energy → 1Oc Energy", cd: "4s", desc: "Grows automatically across 12 forms from Ember (width 4) to Star of Creation (width 60). Deals 0.25× Energy in the center." },
+  { name: "Titan Guard", key: "X", unlock: "100M Vitality", cd: "12s", desc: "0.35s parry window that reflects hits and stumbles attackers, followed by a 3s stone wall taking 65% damage." },
+  { name: "Flash Step", key: "V", unlock: "1M Mobility", cd: "4s", desc: "42-stud dash with 0.18s of invulnerability." },
+  { name: "Sky Walk", key: "Jump ×2", unlock: "10T Mobility", cd: "8s", desc: "Glide for up to 6 seconds with up to three mid-air jumps." },
+  { name: "Meteor Fist", key: "Z", unlock: "100Qi Power", cd: "14s", desc: "Leap up to 90 studs and slam down for 0.6× Power damage." },
+  { name: "Divine Judgment", key: "J", unlock: "100Sp Power", cd: "60s", desc: "Calls a star down on a marked area (46-stud radius) for 1× Power damage." },
+  { name: "Molten Sovereign", key: "B", unlock: "Quest 4 (Bram)", cd: "40s", desc: "Summons a slag giant to slam Bram's hammer down for 0.7× Power." },
+  { name: "Astral Refraction", key: "N", unlock: "Quest 5 (Ilyra)", cd: "45s", desc: "Nine crystals split a beam for 0.75× Energy." },
+  { name: "Scales of Oblivion", key: "Y", unlock: "Quest 6 (The Warden)", cd: "60s", desc: "Weighs total stats: 35% health to an equal, 70% if 10× weaker, 100% if 100× weaker." },
+  { name: "Crown of the First Light", key: "U", unlock: "Quest 7 (Deity Statue)", cd: "120s", desc: "Opens a sky eye that slices a 170-stud line for 1.2× your highest stat." }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skills & Combat — {gameTitle}</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+      header { background: #161b22; border-bottom: 1px solid #30363d; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+      .logo { font-weight: 800; font-size: 1.2rem; color: #58a6ff; text-decoration: none; }
+      nav a { color: #c9d1d9; text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
+      nav a:hover { color: #58a6ff; }
+      .container { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+      .back { color: #58a6ff; text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem; }
+      h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+      h2 { font-size: 1.4rem; margin: 2rem 0 1rem; color: #58a6ff; }
+      .subtitle { color: #8b949e; margin-bottom: 1.5rem; }
+      .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+      .rule-box { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1.25rem; }
+      .formula { background: #161b22; border-left: 4px solid #58a6ff; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 2rem; font-weight: 600; }
+      .ability-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1.25rem; margin-bottom: 0.9rem; }
+      .ability-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+      .key-badge { background: #238636; color: #fff; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.85rem; }
+      .meta { color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">⚔️ {gameTitle}</a>
+      <nav>
+        <a href="/stats">Stats</a>
+        <a href="/areas">Areas</a>
+        <a href="/skills">Skills</a>
+        <a href="/calculator">Calculator</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <a href="/" class="back">← Back to Home</a>
+      <h1>🔥 Skills, Fireballs & Combat</h1>
+      <p class="subtitle">Open-world PvP compares your attacking stat directly against your target's.</p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>👊 Power Attacks</h3>
+          <p style="color:#8b949e; margin-top:0.35rem;">Compares your <strong>Power</strong> vs. their <strong>Vitality</strong>. If their Vitality is higher, the damage reflects back at you.</p>
+        </div>
+        <div class="rule-box">
+          <h3>🌀 Energy Attacks</h3>
+          <p style="color:#8b949e; margin-top:0.35rem;">Compares your <strong>Energy</strong> vs. their <strong>Energy</strong>. Vitality does not protect against Energy attacks, and nothing reflects.</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        ⚔️ Open-World Damage Formula: Health Lost = (Stat Ratio − 1) ÷ 9 (2× stronger = 11% • 5.5× = 50% • 10× = Instant KO)
+      </div>
+
+      <h2>✅ Live Abilities (In-Game Now)</h2>
+      {liveAbilities.map((a) => (
+        <div class="ability-card">
+          <div class="ability-top">
+            <strong>{a.name}</strong>
+            <span class="key-badge">Key: {a.key}</span>
+          </div>
+          <div class="meta">Unlock: {a.unlock} • Cooldown: {a.cd} • {a.rule}</div>
+          <p style="color:#c9d1d9; font-size:0.93rem;">{a.desc}</p>
+        </div>
+      ))}
+
+      <h2>🚀 Upcoming Abilities & Fireballs</h2>
+      <p class="subtitle">Scheduled abilities arriving in upcoming World 1 updates.</p>
+      {upcomingAbilities.map((a) => (
+        <div class="ability-card">
+          <div class="ability-top">
+            <strong>{a.name}</strong>
+            <span class="key-badge" style="background:#21262d; border:1px solid #30363d;">Key: {a.key}</span>
+          </div>
+          <div class="meta">Unlock: {a.unlock} • Cooldown: {a.cd}</div>
+          <p style="color:#c9d1d9; font-size:0.93rem;">{a.desc}</p>
+        </div>
+      ))}
+    </main>
+  </body>
+</html>
