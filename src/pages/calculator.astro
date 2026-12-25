@@ -1,0 +1,196 @@
+---
+const gameTitle = "Become a God Wiki";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stat Calculator — {gameTitle}</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+      header { background: #161b22; border-bottom: 1px solid #30363d; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+      .logo { font-weight: 800; font-size: 1.2rem; color: #58a6ff; text-decoration: none; }
+      nav a { color: #c9d1d9; text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
+      nav a:hover { color: #58a6ff; }
+      .container { max-width: 750px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+      .back { color: #58a6ff; text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem; }
+      h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+      .subtitle { color: #8b949e; margin-bottom: 1.5rem; }
+      .calc-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1.5rem; }
+      label { display: block; font-weight: 600; margin: 1rem 0 0.4rem; font-size: 0.95rem; }
+      select, input[type="number"] {
+        width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px;
+        border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 1rem;
+      }
+      .checkbox-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; cursor: pointer; }
+      .checkbox-row input { width: 18px; height: 18px; }
+      .result-card {
+        margin-top: 1.75rem; background: #1c2333; border: 1px solid #58a6ff;
+        border-radius: 10px; padding: 1.25rem; text-align: center;
+      }
+      .result-card .big { font-size: 2rem; font-weight: 800; color: #58a6ff; margin: 0.25rem 0; }
+      .result-card .sub { color: #8b949e; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">⚔️ {gameTitle}</a>
+      <nav>
+        <a href="/stats">Stats</a>
+        <a href="/areas">Areas</a>
+        <a href="/skills">Skills</a>
+        <a href="/calculator">Calculator</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <a href="/" class="back">← Back to Home</a>
+      <h1>🧮 Stat Gain Calculator</h1>
+      <p class="subtitle">Calculate your exact gain per second, per minute, and per hour in any training zone.</p>
+
+      <div class="calc-box">
+        <label for="statSelect">1. Choose Stat</label>
+        <select id="statSelect">
+          <option value="power">👊 Power</option>
+          <option value="vitality">❤️ Vitality</option>
+          <option value="energy">🌀 Energy</option>
+        </select>
+
+        <label for="zoneSelect">2. Select Training Zone (Tier & Requirement)</label>
+        <select id="zoneSelect"></select>
+
+        <label for="multStep">3. Your Multiplier Upgrade Step (0 = x1, up to Step 25)</label>
+        <select id="multStep"></select>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="deityCheck" />
+          <span>✨ The Deity Awakens active (2× all training gains at :00 and :30)</span>
+        </label>
+
+        <div class="result-card">
+          <div class="sub">Your Gain Rate</div>
+          <div class="big" id="perSec">1.8 / sec</div>
+          <div class="sub" id="perMinHour">108 / min • 6.48K / hour</div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const zones = {
+        power: [
+          { tier: "Outside Zone", req: "0", base: 1 },
+          { tier: "T1 — Hay bales and log weights (Rim)", req: "100", base: 1.8 },
+          { tier: "T2 — Stone lifting circle (Rim)", req: "1K", base: 18 },
+          { tier: "T3 — Boulder arena (Rim)", req: "10K", base: 52 },
+          { tier: "T4 — Fallen obelisk (Rim)", req: "100K", base: 250 },
+          { tier: "T5 — Timber hoist (Mid)", req: "1M", base: 4900 },
+          { tier: "T6 — Anvil yard (Mid)", req: "50M", base: 61000 },
+          { tier: "T7 — Great forge hammer (Mid)", req: "1B", base: 970000 },
+          { tier: "T8 — Chain-pull engine (Mid)", req: "100B", base: 14e6 },
+          { tier: "T9 — Chained meteor (Mid)", req: "10T", base: 390e6 },
+          { tier: "T10 — Crystal-split monolith (Deep)", req: "1Qa", base: 8.9e9 },
+          { tier: "T11 — Resonating pillars (Deep)", req: "50Qa", base: 120e9 },
+          { tier: "T12 — Floating rune weights (Deep)", req: "2Qi", base: 2.1e12 },
+          { tier: "T13 — Comet tether (Deep)", req: "100Qi", base: 20e12 },
+          { tier: "T14 — Broken star on an altar (Abyss)", req: "1Sx", base: 430e12 },
+          { tier: "T15 — Titan hand holding a sun (Abyss)", req: "100Sx", base: 15e15 },
+          { tier: "T16 — World-anchor chain (Abyss)", req: "10Sp", base: 620e15 },
+          { tier: "T17 — Altar of the Fist (Abyss)", req: "1Oc", base: 120e18 }
+        ],
+        vitality: [
+          { tier: "Outside Zone", req: "0", base: 1 },
+          { tier: "T1 — Wooden sparring yard (Rim)", req: "100", base: 1.7 },
+          { tier: "T2 — Waterfall ledge (Rim)", req: "750", base: 12 },
+          { tier: "T3 — Ivy stone gauntlet (Rim)", req: "7.5K", base: 44 },
+          { tier: "T4 — Cliff-wind terrace (Rim)", req: "75K", base: 240 },
+          { tier: "T5 — Waterwheel treadmill (Mid)", req: "1M", base: 2100 },
+          { tier: "T6 — Steam and coal pit (Mid)", req: "10M", base: 29000 },
+          { tier: "T7 — Iron gravity chamber (Mid)", req: "500M", base: 360000 },
+          { tier: "T8 — Slag-heat bath (Mid)", req: "25B", base: 7.3e6 },
+          { tier: "T9 — Red gravity press (Mid)", req: "2.5T", base: 340e6 },
+          { tier: "T10 — Violet pressure geode (Deep)", req: "1Qa", base: 13e9 },
+          { tier: "T11 — Mirror-shard maze (Deep)", req: "100Qa", base: 240e9 },
+          { tier: "T12 — Living crystal cocoon (Deep)", req: "5Qi", base: 4.2e12 },
+          { tier: "T13 — Frozen-time chamber (Deep)", req: "250Qi", base: 27e12 },
+          { tier: "T14 — Black-hole gravity well (Abyss)", req: "1Sx", base: 260e12 },
+          { tier: "T15 — Cosmic storm eye (Abyss)", req: "50Sx", base: 8.7e15 },
+          { tier: "T16 — Dying-star core (Abyss)", req: "5Sp", base: 580e15 },
+          { tier: "T17 — Altar of the Heart (Abyss)", req: "1Oc", base: 120e18 }
+        ],
+        energy: [
+          { tier: "Outside Zone", req: "0", base: 1 },
+          { tier: "T1 — Flower meditation ring (Rim)", req: "100", base: 3.1 },
+          { tier: "T2 — Koi pond (Rim)", req: "2K", base: 24 },
+          { tier: "T3 — Sun gazebo (Rim)", req: "25K", base: 92 },
+          { tier: "T4 — First floating stones (Rim)", req: "250K", base: 310 },
+          { tier: "T5 — Lantern shrine (Mid)", req: "1M", base: 7500 },
+          { tier: "T6 — Ember brazier circle (Mid)", req: "100M", base: 120000 },
+          { tier: "T7 — Molten-glass kiln (Mid)", req: "5B", base: 1.6e6 },
+          { tier: "T8 — Lightning coil tower (Mid)", req: "250B", base: 27e6 },
+          { tier: "T9 — Furnace-heart reactor (Mid)", req: "25T", base: 440e6 },
+          { tier: "T10 — Rune arch (Deep)", req: "1Qa", base: 22e9 },
+          { tier: "T11 — Singing crystal choir (Deep)", req: "250Qa", base: 400e9 },
+          { tier: "T12 — Rotating astrolabe (Deep)", req: "10Qi", base: 7.8e12 },
+          { tier: "T13 — Aurora well (Deep)", req: "500Qi", base: 34e12 },
+          { tier: "T14 — Starlight pool (Abyss)", req: "1Sx", base: 840e12 },
+          { tier: "T15 — Nebula throne (Abyss)", req: "250Sx", base: 34e15 },
+          { tier: "T16 — Constellation loom (Abyss)", req: "25Sp", base: 690e15 },
+          { tier: "T17 — Altar of the Eye (Abyss)", req: "1Oc", base: 120e18 }
+        ]
+      };
+
+      const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+      function formatNum(n) {
+        if (n < 1000) return Number(n.toFixed(2)).toString();
+        const tier = Math.floor(Math.log10(n) / 3);
+        const scaled = n / Math.pow(1000, tier);
+        return scaled.toFixed(2).replace(/\.00$/, "") + (suffixes[tier] || `e${tier * 3}`);
+      }
+
+      const statSelect = document.getElementById("statSelect");
+      const zoneSelect = document.getElementById("zoneSelect");
+      const multStep = document.getElementById("multStep");
+      const deityCheck = document.getElementById("deityCheck");
+      const perSecEl = document.getElementById("perSec");
+      const perMinHourEl = document.getElementById("perMinHour");
+
+      for (let i = 0; i <= 25; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Step ${i} (${formatNum(Math.pow(2, i))}x)`;
+        multStep.appendChild(opt);
+      }
+
+      function populateZones() {
+        const list = zones[statSelect.value];
+        zoneSelect.innerHTML = "";
+        list.forEach((z, idx) => {
+          const opt = document.createElement("option");
+          opt.value = z.base;
+          opt.textContent = `${z.tier} — Needs ${z.req} (${formatNum(z.base)}/s)`;
+          if (idx === 1) opt.selected = true;
+          zoneSelect.appendChild(opt);
+        });
+        updateCalc();
+      }
+
+      function updateCalc() {
+        const base = parseFloat(zoneSelect.value);
+        const mult = Math.pow(2, parseInt(multStep.value, 10));
+        const deity = deityCheck.checked ? 2 : 1;
+        const rate = base * mult * deity;
+        perSecEl.textContent = `${formatNum(rate)} / sec`;
+        perMinHourEl.textContent = `${formatNum(rate * 60)} / min • ${formatNum(rate * 3600)} / hour`;
+      }
+
+      statSelect.addEventListener("change", populateZones);
+      zoneSelect.addEventListener("change", updateCalc);
+      multStep.addEventListener("change", updateCalc);
+      deityCheck.addEventListener("change", updateCalc);
+
+      populateZones();
+    </script>
+  </body>
+</html>
