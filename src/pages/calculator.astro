@@ -33,6 +33,7 @@ const gameTitle = "Become a God Wiki";
       .result-card .big { font-size: 2rem; font-weight: 800; color: #58a6ff; margin: 0.25rem 0; }
       .result-card .sub { color: #8b949e; font-size: 0.9rem; }
     </style>
+    <link rel="stylesheet" href="/celestial.css" />
   </head>
   <body>
     <header>
@@ -41,6 +42,7 @@ const gameTitle = "Become a God Wiki";
         <a href="/stats">Stats</a>
         <a href="/areas">Areas</a>
         <a href="/skills">Skills</a>
+        <a href="/quests">Quests</a>
         <a href="/calculator">Calculator</a>
       </nav>
     </header>
@@ -188,9 +190,6 @@ const gameTitle = "Become a God Wiki";
       statSelect.addEventListener("change", populateZones);
       zoneSelect.addEventListener("change", updateCalc);
       multStep.addEventListener("change", updateCalc);
-      deityCheck.addEventListener("change", updateCalc);
-
-      populateZones();
-    </script>
-  </body>
-</html>
+Use code with caution.
+deityCheck.addEventListener("change", updateCalc);
+populateZones();
