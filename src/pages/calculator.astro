@@ -20,7 +20,7 @@ const gameTitle = "Become a God Wiki";
       .subtitle { color: #8b949e; margin-bottom: 1.5rem; }
       .calc-box { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1.5rem; }
       label { display: block; font-weight: 600; margin: 1rem 0 0.4rem; font-size: 0.95rem; }
-      select, input[type="number"] {
+      select {
         width: 100%; padding: 0.65rem 0.85rem; border-radius: 8px;
         border: 1px solid #30363d; background: #0d1117; color: #e6edf3; font-size: 1rem;
       }
@@ -148,7 +148,7 @@ const gameTitle = "Become a God Wiki";
         if (n < 1000) return Number(n.toFixed(2)).toString();
         const tier = Math.floor(Math.log10(n) / 3);
         const scaled = n / Math.pow(1000, tier);
-        return scaled.toFixed(2).replace(/\.00$/, "") + (suffixes[tier] || `e${tier * 3}`);
+        return scaled.toFixed(2).replace(/\.00$/, "") + (suffixes[tier] || "e" + (tier * 3));
       }
 
       const statSelect = document.getElementById("statSelect");
@@ -161,7 +161,7 @@ const gameTitle = "Become a God Wiki";
       for (let i = 0; i <= 25; i++) {
         const opt = document.createElement("option");
         opt.value = i;
-        opt.textContent = `Step ${i} (${formatNum(Math.pow(2, i))}x)`;
+        opt.textContent = "Step " + i + " (" + formatNum(Math.pow(2, i)) + "x)";
         multStep.appendChild(opt);
       }
 
@@ -171,7 +171,7 @@ const gameTitle = "Become a God Wiki";
         list.forEach((z, idx) => {
           const opt = document.createElement("option");
           opt.value = z.base;
-          opt.textContent = `${z.tier} — Needs ${z.req} (${formatNum(z.base)}/s)`;
+          opt.textContent = z.tier + " — Needs " + z.req + " (" + formatNum(z.base) + "/s)";
           if (idx === 1) opt.selected = true;
           zoneSelect.appendChild(opt);
         });
@@ -183,13 +183,15 @@ const gameTitle = "Become a God Wiki";
         const mult = Math.pow(2, parseInt(multStep.value, 10));
         const deity = deityCheck.checked ? 2 : 1;
         const rate = base * mult * deity;
-        perSecEl.textContent = `${formatNum(rate)} / sec`;
-        perMinHourEl.textContent = `${formatNum(rate * 60)} / min • ${formatNum(rate * 3600)} / hour`;
+        perSecEl.textContent = formatNum(rate) + " / sec";
+        perMinHourEl.textContent = formatNum(rate * 60) + " / min • " + formatNum(rate * 3600) + " / hour";
       }
 
       statSelect.addEventListener("change", populateZones);
       zoneSelect.addEventListener("change", updateCalc);
       multStep.addEventListener("change", updateCalc);
-Use code with caution.
-deityCheck.addEventListener("change", updateCalc);
-populateZones();
+      deityCheck.addEventListener("change", updateCalc);
+      populateZones();
+          </script>
+  </body>
+</html>
