@@ -1,0 +1,57 @@
+---
+const gameTitle = "Become a God Wiki";
+const stats = [
+  { name: "Strength", icon: "💪", howToTrain: "Punching, weight lifting, and melee training zones.", benefit: "Increases physical damage and unlocks higher training areas." },
+  { name: "Endurance", icon: "🛡️", howToTrain: "Taking damage, push-ups, or body hardening zones.", benefit: "Increases max health and damage resistance." },
+  { name: "Psychic / Energy", icon: "🔮", howToTrain: "Meditating or using energy abilities.", benefit: "Boosts energy pool and special skill damage." },
+  { name: "Speed / Agility", icon: "⚡", howToTrain: "Running, jumping, and obstacle courses.", benefit: "Increases movement speed and jump height." }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stats & Ranks — {gameTitle}</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+      header { background: #161b22; border-bottom: 1px solid #30363d; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+      .logo { font-weight: 800; font-size: 1.2rem; color: #58a6ff; text-decoration: none; }
+      nav a { color: #c9d1d9; text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
+      nav a:hover { color: #58a6ff; }
+      .container { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+      .back { color: #58a6ff; text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem; }
+      h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+      .subtitle { color: #8b949e; margin-bottom: 2rem; }
+      .stat-card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
+      .stat-card h2 { font-size: 1.2rem; margin-bottom: 0.4rem; color: #58a6ff; }
+      .stat-card p { color: #c9d1d9; font-size: 0.95rem; margin-top: 0.25rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">⚔️ {gameTitle}</a>
+      <nav>
+        <a href="/stats">Stats</a>
+        <a href="/areas">Areas</a>
+        <a href="/skills">Skills</a>
+        <a href="/calculator">Calculator</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <a href="/" class="back">← Back to Home</a>
+      <h1>⚡ Stats & Ranks</h1>
+      <p class="subtitle">Core stats in Become a God and how to train them.</p>
+
+      {stats.map((stat) => (
+        <div class="stat-card">
+          <h2>{stat.icon} {stat.name}</h2>
+          <p><strong>How to train:</strong> {stat.howToTrain}</p>
+          <p><strong>Effect:</strong> {stat.benefit}</p>
+        </div>
+      ))}
+    </main>
+  </body>
+</html>
