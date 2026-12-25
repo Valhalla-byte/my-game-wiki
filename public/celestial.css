@@ -1,0 +1,69 @@
+body {
+  background: radial-gradient(circle at top center, #18203a 0%, #0e1220 60%) !important;
+  background-attachment: fixed !important;
+  color: #f3f4f6 !important;
+}
+header {
+  background: rgba(20, 25, 45, 0.92) !important;
+  border-bottom: 1px solid #3b466e !important;
+  backdrop-filter: blur(8px);
+}
+.logo, h2, .back, .stat-card h2, .result-card .big {
+  color: #f6c84c !important;
+}
+.logo {
+  text-shadow: 0 0 12px rgba(246, 200, 76, 0.35);
+}
+nav a:hover {
+  color: #f6c84c !important;
+}
+.hero {
+  background: radial-gradient(circle at top, #232d52 0%, #13182b 75%) !important;
+  border: 1px solid #f6c84c !important;
+  box-shadow: 0 0 28px rgba(246, 200, 76, 0.12);
+}
+.hero h1 {
+  color: #fde047 !important;
+  text-shadow: 0 2px 14px rgba(246, 200, 76, 0.25);
+}
+.btn {
+  background: linear-gradient(135deg, #f59e0b, #eab308) !important;
+  color: #0e1220 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+}
+.btn-secondary {
+  background: #1b2238 !important;
+  border: 1px solid #f6c84c !important;
+  color: #f6c84c !important;
+  box-shadow: none !important;
+}
+.update-box, .formula, .tip, .event-box {
+  background: #14192d !important;
+  border-left: 4px solid #f6c84c !important;
+}
+.card, .stat-card, .rule-box, .ability-card, .calc-box, table {
+  background: #14192d !important;
+  border-color: #2c3554 !important;
+}
+.card:hover {
+  border-color: #f6c84c !important;
+  box-shadow: 0 6px 20px rgba(246, 200, 76, 0.12);
+}
+th {
+  background: #1b2238 !important;
+  color: #f6c84c !important;
+}
+.tag, .badge {
+  background: #1e2642 !important;
+  color: #f6c84c !important;
+  border: 1px solid #3b466e !important;
+}
+.key-badge {
+  background: #f59e0b !important;
+  color: #0e1220 !important;
+}
+.result-card {
+  background: #1b2238 !important;
+  border-color: #f6c84c !important;
+}
