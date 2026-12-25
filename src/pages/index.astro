@@ -1,18 +1,17 @@
 ---
 const gameTitle = "Become a God Wiki";
 const latestUpdate = {
-  version: "Update v1.0",
+  version: "World 1 Guide",
   date: "December 2026",
-  notes: "Wiki launched! Core stats, training areas, and beginner guides are now live."
+  notes: "Stats, all 22 Ranks, 51 training zones, live abilities, quests, ring bosses, and the stat calculator are now live."
 };
 
 const categories = [
-  { icon: "⚡", title: "Stats & Ranks", desc: "Training multipliers, rank requirements, and stat caps.", link: "/stats" },
-  { icon: "🗺️", title: "Training Areas", desc: "Locations, stat thresholds, and hidden zones.", link: "/areas" },
-  { icon: "🔥", title: "Skills & Powers", desc: "Unlock costs, cooldowns, and combat abilities.", link: "/skills" },
-  { icon: "📜", title: "Quests & NPCs", desc: "Main storylines, daily tasks, and shopkeepers.", link: "/quests" },
-  { icon: "🧮", title: "Stat Calculator", desc: "Calculate training time and multiplier gains.", link: "/calculator" },
-  { icon: "🎁", title: "Active Codes", desc: "Working promo codes for free boosts and currency.", link: "/codes" }
+  { icon: "⚡", title: "Stats & Ranks", desc: "Training multipliers, rank requirements, and all 22 Ranks.", link: "/stats" },
+  { icon: "🗺️", title: "Training Areas", desc: "All 51 training zones across the four rings plus the Sky-Ring.", link: "/areas" },
+  { icon: "🔥", title: "Skills & Combat", desc: "Live abilities, combat damage rules, and upcoming powers.", link: "/skills" },
+  { icon: "📜", title: "Quests, Bosses & Events", desc: "All 7 story quests, NPC locations, ring bosses, and event times.", link: "/quests" },
+  { icon: "🧮", title: "Stat Calculator", desc: "Calculate exact stat gains per second, minute, and hour.", link: "/calculator" }
 ];
 ---
 
@@ -95,6 +94,7 @@ const categories = [
         <a href="/stats">Stats</a>
         <a href="/areas">Areas</a>
         <a href="/skills">Skills</a>
+        <a href="/quests">Quests</a>
         <a href="/calculator">Calculator</a>
       </nav>
     </header>
@@ -102,9 +102,9 @@ const categories = [
     <main class="container">
       <section class="hero">
         <h1>Welcome to {gameTitle}</h1>
-        <p>Your complete community guide for stats, training zones, abilities, quests, and progression.</p>
+        <p>Four rings. 51 training zones. One god, asleep at the bottom. Your complete World 1 guide.</p>
         <a href="/stats" class="btn">Start Exploring</a>
-        <a href="#" class="btn btn-secondary">Submit Info</a>
+        <a href="/calculator" class="btn btn-secondary">Stat Calculator</a>
       </section>
 
       <section class="update-box">
@@ -123,4 +123,3 @@ const categories = [
     </main>
   </body>
 </html>
-
