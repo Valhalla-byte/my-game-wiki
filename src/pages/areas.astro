@@ -1,0 +1,132 @@
+---
+const gameTitle = "Become a God Wiki";
+
+const rings = [
+  { name: "Sky-Ring", height: "Y 713–757", tiers: "Mobility", desc: "Floating track of light (~2,500 studs/lap, 24 wind rings, 8 speed pads). Accessible from minute one via the Wind Lift." },
+  { name: "The Rim", height: "Y 660", tiers: "Tiers 1–4", desc: "Sunny green cliffs, Spawn Sanctuary (safe zone), the village, Dummy Summit, and the Wind Lift." },
+  { name: "Mid Ring", height: "Y 420", tiers: "Tiers 5–9", desc: "Amber forges, chains, and glowing slag. Home to Bram the Smith and the Forge Tyrant." },
+  { name: "Deep Ring", height: "Y 200", tiers: "Tiers 10–13", desc: "Indigo crystals and rune arches. Home to Ilyra, the five whispering crystals, Prism Wyrm, and the World 2 gate." },
+  { name: "Abyssal Core", height: "Y 0", tiers: "Tiers 14–17", desc: "Dark stone, molten gold, the 260-stud Deity Statue, Sun-Gate, The Warden, and Fallen Seraph." }
+];
+
+const zones = [
+  { tier: "T1", ring: "Rim", pReq: "100", pGain: "1.8/s", vReq: "100", vGain: "1.7/s", eReq: "100", eGain: "3.1/s" },
+  { tier: "T2", ring: "Rim", pReq: "1K", pGain: "18/s", vReq: "750", vGain: "12/s", eReq: "2K", eGain: "24/s" },
+  { tier: "T3", ring: "Rim", pReq: "10K", pGain: "52/s", vReq: "7.5K", vGain: "44/s", eReq: "25K", eGain: "92/s" },
+  { tier: "T4", ring: "Rim", pReq: "100K", pGain: "250/s", vReq: "75K", vGain: "240/s", eReq: "250K", eGain: "310/s" },
+  { tier: "T5", ring: "Mid", pReq: "1M", pGain: "4,900/s", vReq: "1M", vGain: "2,100/s", eReq: "1M", eGain: "7,500/s" },
+  { tier: "T6", ring: "Mid", pReq: "50M", pGain: "61K/s", vReq: "10M", vGain: "29K/s", eReq: "100M", eGain: "120K/s" },
+  { tier: "T7", ring: "Mid", pReq: "1B", pGain: "970K/s", vReq: "500M", vGain: "360K/s", eReq: "5B", eGain: "1.6M/s" },
+  { tier: "T8", ring: "Mid", pReq: "100B", pGain: "14M/s", vReq: "25B", vGain: "7.3M/s", eReq: "250B", eGain: "27M/s" },
+  { tier: "T9", ring: "Mid", pReq: "10T", pGain: "390M/s", vReq: "2.5T", vGain: "340M/s", eReq: "25T", eGain: "440M/s" },
+  { tier: "T10", ring: "Deep", pReq: "1Qa", pGain: "8.9B/s", vReq: "1Qa", vGain: "13B/s", eReq: "1Qa", eGain: "22B/s" },
+  { tier: "T11", ring: "Deep", pReq: "50Qa", pGain: "120B/s", vReq: "100Qa", vGain: "240B/s", eReq: "250Qa", eGain: "400B/s" },
+  { tier: "T12", ring: "Deep", pReq: "2Qi", pGain: "2.1T/s", vReq: "5Qi", vGain: "4.2T/s", eReq: "10Qi", eGain: "7.8T/s" },
+  { tier: "T13", ring: "Deep", pReq: "100Qi", pGain: "20T/s", vReq: "250Qi", vGain: "27T/s", eReq: "500Qi", eGain: "34T/s" },
+  { tier: "T14", ring: "Abyss", pReq: "1Sx", pGain: "430T/s", vReq: "1Sx", vGain: "260T/s", eReq: "1Sx", eGain: "840T/s" },
+  { tier: "T15", ring: "Abyss", pReq: "100Sx", pGain: "15Qa/s", vReq: "50Sx", vGain: "8.7Qa/s", eReq: "250Sx", eGain: "34Qa/s" },
+  { tier: "T16", ring: "Abyss", pReq: "10Sp", pGain: "620Qa/s", vReq: "5Sp", vGain: "580Qa/s", eReq: "25Sp", eGain: "690Qa/s" },
+  { tier: "T17", ring: "Abyss", pReq: "1Oc", pGain: "120Qi/s", vReq: "1Oc", vGain: "120Qi/s", eReq: "1Oc", eGain: "120Qi/s" }
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training Areas — {gameTitle}</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+      header { background: #161b22; border-bottom: 1px solid #30363d; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+      .logo { font-weight: 800; font-size: 1.2rem; color: #58a6ff; text-decoration: none; }
+      nav a { color: #c9d1d9; text-decoration: none; margin-left: 1.25rem; font-size: 0.95rem; }
+      nav a:hover { color: #58a6ff; }
+      .container { max-width: 1050px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+      .back { color: #58a6ff; text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem; }
+      h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+      h2 { font-size: 1.4rem; margin: 2rem 0 1rem; color: #58a6ff; }
+      .subtitle { color: #8b949e; margin-bottom: 1.5rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+      .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1.25rem; }
+      .card h3 { margin-bottom: 0.35rem; font-size: 1.15rem; }
+      .tag { display: inline-block; background: #21262d; color: #58a6ff; font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 6px; margin-bottom: 0.5rem; }
+      .card p { color: #8b949e; font-size: 0.9rem; }
+      .tip { background: #161b22; border-left: 4px solid #d29922; padding: 1rem 1.25rem; border-radius: 8px; margin: 1.5rem 0; font-size: 0.95rem; }
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 10px; overflow: hidden; border: 1px solid #30363d; }
+      th, td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid #30363d; font-size: 0.88rem; white-space: nowrap; }
+      th { background: #1c2128; color: #8b949e; font-weight: 600; }
+      .p-col { color: #ff7b72; }
+      .v-col { color: #3fb950; }
+      .e-col { color: #a5d6ff; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">⚔️ {gameTitle}</a>
+      <nav>
+        <a href="/stats">Stats</a>
+        <a href="/areas">Areas</a>
+        <a href="/skills">Skills</a>
+        <a href="/calculator">Calculator</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <a href="/" class="back">← Back to Home</a>
+      <h1>🗺️ World Map & 51 Training Zones</h1>
+      <p class="subtitle">Climb down through four crater rings—or ride the Wind Lift up to the Sky-Ring.</p>
+
+      <div class="grid">
+        {rings.map((r) => (
+          <div class="card">
+            <h3>{r.name}</h3>
+            <span class="tag">{r.tiers} • {r.height}</span>
+            <p>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="tip">
+        ⚠️ <strong>Zone Warning:</strong> Entering a zone before meeting its stat requirement gives you <strong>2 seconds</strong> to leave before dealing <strong>25% of your max health per second</strong>. Use the <strong>Celestial Lift</strong> (F down / R up) or jump into the plunge pool at the bottom to travel safely.
+      </div>
+
+      <h2>📊 All 51 Training Zones (Tiers 1 to 17)</h2>
+      <p class="subtitle">Base gains shown per second before your stat multiplier and Deity 2× boost. Outside a zone, training gives 1/s.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Ring</th>
+              <th class="p-col">Power Needs</th>
+              <th>Gives</th>
+              <th class="v-col">Vitality Needs</th>
+              <th>Gives</th>
+              <th class="e-col">Energy Needs</th>
+              <th>Gives</th>
+            </tr>
+          </thead>
+          <tbody>
+            {zones.map((z) => (
+              <tr>
+                <td><strong>{z.tier}</strong></td>
+                <td>{z.ring}</td>
+                <td class="p-col">{z.pReq}</td>
+                <td>{z.pGain}</td>
+                <td class="v-col">{z.vReq}</td>
+                <td>{z.vGain}</td>
+                <td class="e-col">{z.eReq}</td>
+                <td>{z.eGain}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>🏃 Sky-Ring & Mobility Training</h2>
+      <p class="subtitle">Running anywhere gives 10% of the Power zone rate for your Mobility tier. On the Sky-Ring, you earn <strong>5×</strong> base—plus +1× every 2 wind rings in a row, up to <strong>10×</strong> (10+ rings).</p>
+    </main>
+  </body>
+</html>
